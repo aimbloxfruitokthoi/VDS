@@ -1,24 +1,21 @@
-on: [push, workflow_dispatch]
+name: build
+on: workflow_dispatch
 
 jobs:
   dylib:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     env:
-      THEOS: ${{ github.workspace }}/../theos
+      THEOS: /home/runner/theos
     steps:
       - uses: actions/checkout@v4
       - name: Install Theos
-        run: |
-          brew install ldid make
-          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
-          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+        run: bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
       - name: Build
         run: |
           make clean
           make FINALPACKAGE=1
           mkdir out
           cp .theos/obj/huyphamxquoccuong.dylib out/
-          otool -L out/huyphamxquoccuong.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: huyphamxquoccuong-dylib
