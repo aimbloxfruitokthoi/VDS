@@ -1,60 +1,26 @@
-
-name: Build huypham.dylib
-
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
-  build:
+  dylib:
     runs-on: macos-latest
-
+    env:
+      THEOS: ${{ github.workspace }}/../theos
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: brew install ldid dpkg
-
+      - uses: actions/checkout@v4
       - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
-          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
-
-      - name: Install iOS SDK
-        run: |
-          git clone --depth=1 https://github.com/theos/sdks.git "$HOME/theos-sdks"
-          rm -rf "$HOME/theos/sdks"
-          mv "$HOME/theos-sdks" "$HOME/theos/sdks"
-
-      - name: Check project
-        run: |
-          test -f Makefile
-          test -d VDS_dylib_src
-
+          brew install ldid make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
       - name: Build
         run: |
-          export THEOS="$HOME/theos"
           make clean
-          make package FINALPACKAGE=1
-
-      - name: Collect dylib
-        run: |
-          mkdir -p out
-          find .theos -type f -name "huypham.dylib" \
-            -exec cp {} out/ \;
-          test -s out/huypham.dylib
-
-      - name: Check architecture
-        run: |
-          file out/huypham.dylib
-          otool -L out/huypham.dylib
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+          make FINALPACKAGE=1
+          mkdir out
+          cp .theos/obj/huyphamxquoccuong.dylib out/
+          otool -L out/huyphamxquoccuong.dylib
+      - uses: actions/upload-artifact@v4
         with:
-          name: huypham-dylib
-          path: out/huypham.dylib
+          name: huyphamxquoccuong-dylib
+          path: out/
           if-no-files-found: error
