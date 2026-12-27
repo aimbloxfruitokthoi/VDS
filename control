@@ -1,0 +1,9 @@
+Package: com.huyphamxquoccuong.tool
+Name: HuyPham x QuocCuong
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Entry tweak for the VSTool overlay
+Maintainer: Huy Pham & Quoc Cuong
+Author: Huy Pham & Quoc Cuong
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0)
