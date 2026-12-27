@@ -8,7 +8,7 @@ TWEAK_NAME := huyphamxquoccuong
 
 huyphamxquoccuong_FILES := Tweak.m
 huyphamxquoccuong_CFLAGS := -fobjc-arc
-huyphamxquoccuong_FRAMEWORKS := UIKit Foundation
+huyphamxquoccuong_FRAMEWORKS := UIKit Foundation AVFoundation QuartzCore
 # Plain Objective-C, no hooks: keep Substrate out of the dylib for IPA injection.
 huyphamxquoccuong_LOGOS_DEFAULT_GENERATOR := internal
 
